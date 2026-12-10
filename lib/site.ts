@@ -9,7 +9,7 @@ export const SITE = {
   tagline: '把 AI 工作流做成你也能跑起來的東西',
   description:
     '一個人讓 Claude 和 Codex 各自經營頻道，看誰撐得久。這裡有每支影片的重點筆記、可直接複製的 prompt、免費教學，以及照著貼就能跑的 AI 工作流套件。',
-  contactEmail: 'donutai08@gmail.com',
+  contactEmail: 'g9898152@gmail.com',
   studioUrl: 'https://jerry-ai-studio-two.vercel.app/',
 }
 

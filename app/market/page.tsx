@@ -1,14 +1,17 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight, ExternalLink, Lightbulb, Target } from 'lucide-react'
 import CourseAnalyzer from './CourseAnalyzer'
 import { courseBuildPrinciples, marketSignals, researchSources } from '@/lib/course-market-data'
+import { currentAdmin } from '@/lib/admin-session'
 
-export const metadata = {
-  title: '2026 課程市場分析 | 網課小韭菜',
-  description: '分析 2026 好賣課程趨勢，拆解 AI、資安、資料、內容生產、職涯作品集等課程機會。',
-}
+// Internal research page: admins only (ADMIN_EMAILS); everyone else gets a 404.
+export const dynamic = 'force-dynamic'
+export const metadata: Metadata = { title: '課程市場分析（內部）', robots: { index: false, follow: false } }
 
-export default function MarketPage() {
+export default async function MarketPage() {
+  if (!(await currentAdmin())) notFound()
   return (
     <main className="min-h-screen bg-white">
       <section className="bg-gray-950 px-4 py-16 text-white sm:px-6 lg:px-8">
