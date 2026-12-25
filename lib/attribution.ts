@@ -59,7 +59,8 @@ export function attributionFromSearch(params: URLSearchParams, pathname: string)
     video: params.get('v'),
     source: params.get('utm_source') ?? params.get('s'),
     medium: params.get('utm_medium'),
-    campaign: params.get('utm_campaign'),
+    // Profile links name the channel: /link?s=yt&c=xun
+    campaign: params.get('utm_campaign') ?? params.get('c'),
     content: params.get('utm_content'),
     landing: pathname,
   })

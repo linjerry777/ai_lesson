@@ -129,3 +129,17 @@ html { scroll-padding-top: 84px; }
 }
 @keyframes clash-flicker { 50% { scale: 1.25; opacity: .85; } }
 @media (prefers-reduced-motion: reduce) { .beam-push, .beam-claude, .beam-codex, .clash-point { animation: none; } }
+
+/* ── Store pages (/shop, /checkout, /orders, /thanks): white, rounded, picture first ── */
+.hub:has(.store) {
+  --paper: #fff;
+  --ink: #17171b;
+  --ink-2: #62626b;
+  --rule: #e7e7ea;
+  --tile: #f4f4f5;
+  --buy: #e2261b;
+  --red: #e2261b;
+  --white: #fff;
+  --paper-2: #f4f4f5;
+}
+.hub:has(.store)::before { display: none; }

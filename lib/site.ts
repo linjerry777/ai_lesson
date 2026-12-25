@@ -144,3 +144,6 @@ export function getChannel(key: string) {
 export function pad2(n: number) {
   return String(n).padStart(2, '0')
 }
+
+/** Jerry's referral link. Always labelled "(affiliate link)" where it is shown. */
+export const HIGGSFIELD_URL = 'https://higgsfield.ai?fpr=jerry-ceb2d1'
