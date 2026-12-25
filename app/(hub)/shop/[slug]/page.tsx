@@ -52,7 +52,7 @@ function packView(pack: Pack): ProductView {
 function packMedia(pack: Pack) {
   if (pack.category === 'avatar') return <div className="relative mx-auto aspect-[4/5] w-full max-w-[620px] overflow-hidden rounded-[22px] bg-black"><ClipVideo clip={packClip(pack)} label="兩位數字人在說話" className="absolute inset-0 h-full w-full object-cover" control /></div>
   const place = (name: string) => pack.order.indexOf(name)
-  return <ProductMedia name={pack.name} youtube={pack.youtube} images={[...pack.images].sort((a, b) => place(a.alt) - place(b.alt))} numbered wide={pack.category === 'anime'} />
+  return <ProductMedia name={pack.name} youtube={pack.youtube} images={pack.images.filter(image => place(image.alt) >= 0).sort((a, b) => place(a.alt) - place(b.alt))} numbered wide={pack.category === 'anime'} />
 }
 
 function productView(product: Product): ProductView {
