@@ -42,6 +42,8 @@ export interface Product {
   highlights?: string[]
   /** Who it is (and is not) for. */
   audience?: { yes: string[]; no: string[] }
+  /** Free prompts vs this product, row by row (the product always includes the row). */
+  versus?: { item: string; free: boolean }[]
   /** Course unlocked in /dashboard (Google login with the purchase email). */
   grantsCourse?: 'claude-code'
   /** A bundle: slugs of the products it delivers (current and future versions). */
@@ -105,6 +107,48 @@ const CATALOGUE: Product[] = [
       { q: '我完全不會用 AI 也可以嗎？', a: '可以。頁面最上面有 4 步驟教學，會複製貼上就能用。' },
       { q: '要付費的 ChatGPT 嗎？', a: '不用，免費版的 ChatGPT、Gemini、Claude 都可以。' },
       { q: '買了之後去哪裡看？', a: '付款完成會直接打開指令包網頁，請加入書籤，之後更新回同一頁就看得到。' },
+    ],
+  },
+  {
+    // Local preview (2026-12-24): no Payment Link yet, so the page shows the notify form.
+    slug: 'editing-chores-kit',
+    kind: 'kit',
+    name: '剪片苦工包',
+    latin: 'Editing Chores Kit',
+    tagline: '剪停頓、上字幕、壓配樂、找剪點、出片檢查，說一句話就做。',
+    description:
+      '影片裡那 5 件苦工，做成 Claude Code 可以直接用的 skill。你說「幫我剪停頓」，它就用測過的程式去做，做完告訴你剪了幾秒、哪裡要改。',
+    price: 99,
+    status: 'preorder',
+    sticker: 'xun-explain',
+    file: { path: 'kits/editing-chores-kit-v0.1.zip', downloadName: 'editing-chores-kit-v0.1.zip' },
+    highlights: ['5 件苦工＋工具檢查', '附範例素材可以對答案', 'Windows 實測', '原檔不會被蓋掉'],
+    versus: [
+      { item: '5 件苦工的指令', free: true },
+      { item: '寫好、測過的程式，不用等 Claude 現寫', free: false },
+      { item: '說「幫我剪停頓」就會動，不用每次貼', free: false },
+      { item: '範例素材和正確答案，裝完就知道對不對', free: false },
+      { item: '每次做完都給數字，沒量的會寫「沒量」', free: false },
+    ],
+    includes: [
+      { title: '剪停頓', text: '超過 0.12 秒的停頓才縮，只剪安靜的地方，語速和音高不變。' },
+      { title: '上字幕', text: '輸出 SRT。照逐字稿改掉聽錯的字，並列出有人聲卻沒字幕的地方。' },
+      { title: '配樂讓路', text: '人聲出來配樂自動變小，停了再回來，整支調到 −14 LUFS。' },
+      { title: '找剪點', text: '每個剪點前後截 5 格拼成一張圖，抓眨眼、空畫面、字幕跨過剪點。' },
+      { title: '出片前檢查', text: '量響度、第 0 格亮度、字幕跨剪點，並截講話的畫面給你看嘴型。' },
+      { title: '範例素材＋檢查點', text: '一段配音、一段配樂、一支故意留了錯的影片，每一步都寫好成功長怎樣。' },
+    ],
+    steps: ['解壓縮，用 Claude Code 打開資料夾', '貼上設定指令，它會檢查並帶你裝工具', '用範例素材跑一次，對答案', '換成你自己的影片'],
+    requirements: ['Claude Code（訂閱或 API）', 'Python 3.10 以上、ffmpeg（設定指令會帶你裝）', '第一次上字幕要下載聽寫模型'],
+    excluded: ['自動修改剪映、Premiere 的專案檔', '自動判斷嘴型對不對，要你自己看一次', '配樂和素材授權'],
+    audience: {
+      yes: ['每支片都在重複剪停頓、對字幕', '已經在用 Claude Code，懶得自己寫程式', '錄口播、旁白、教學片'],
+      no: ['沒用過 Claude Code，先複製免費指令試試', '想要一鍵剪好整支片'],
+    },
+    faq: [
+      { q: '免費指令不就夠了嗎？', a: '夠用，照著貼也能做到。這包省下的是等 Claude 現寫程式、來回修錯的時間。' },
+      { q: '影片會上傳到哪裡嗎？', a: '影片和聲音在你的電腦處理。Claude 會看到它打開的截圖和字幕文字。' },
+      { q: '會把我的原檔弄壞嗎？', a: '不會。輸出檔名跟原檔一樣時，程式會停下來，不會蓋掉。' },
     ],
   },
   {

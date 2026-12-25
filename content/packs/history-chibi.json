@@ -1,0 +1,82 @@
+{
+  "slug": "history-chibi",
+  "approved": true,
+  "category": "history",
+  "name": "穿越赤壁訪問",
+  "publishedAt": "2026-12-21",
+  "youtube": "VK5yTKAF_mE",
+  "instagram": "https://www.instagram.com/reel/DhM62XxKZ8l/",
+  "origin": "original",
+  "images": [
+    {
+      "src": "/shop/packs/history-chibi/3.webp",
+      "alt": "號稱八十萬的丞相",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-chibi/2.webp",
+      "alt": "把船連起來的工匠",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-chibi/4.webp",
+      "alt": "想放火的老將軍",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-chibi/5.webp",
+      "alt": "信了降書的隨從",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-chibi/6.webp",
+      "alt": "說風向變了的漁婦",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-chibi/7.webp",
+      "alt": "看到十艘船的哨兵",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-chibi/8.webp",
+      "alt": "逃走的丞相",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-chibi/9.webp",
+      "alt": "燒起來的船",
+      "w": 720,
+      "h": 405
+    }
+  ],
+  "pictures": 8,
+  "seconds": 61,
+  "order": [
+    "把船連起來的工匠",
+    "號稱八十萬的丞相",
+    "想放火的老將軍",
+    "信了降書的隨從",
+    "說風向變了的漁婦",
+    "看到十艘船的哨兵",
+    "逃走的丞相",
+    "燒起來的船"
+  ],
+  "steps": [
+    "選題目、查清楚",
+    "寫 8 個人的台詞",
+    "設計人物和場景",
+    "幫每個人配聲音",
+    "讓人物開口",
+    "請 Claude 挑錯",
+    "上字幕、剪起來"
+  ],
+  "fixes": 12
+}

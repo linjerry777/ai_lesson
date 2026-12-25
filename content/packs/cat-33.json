@@ -1,0 +1,48 @@
+{
+  "slug": "cat-33",
+  "approved": true,
+  "category": "cat",
+  "name": "沙丘巨貓",
+  "publishedAt": "2026-12-14",
+  "youtube": "rX4yx8yvlXk",
+  "instagram": "https://www.instagram.com/reel/Dg7Fd0xP7ls/",
+  "origin": "original",
+  "images": [
+    {
+      "src": "/shop/packs/cat-33/kc.webp",
+      "alt": "醒來的巨貓",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-33/k1.webp",
+      "alt": "睡成一座沙丘",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-33/k3.webp",
+      "alt": "近看大臉",
+      "w": 540,
+      "h": 959
+    }
+  ],
+  "pictures": 3,
+  "seconds": 9,
+  "order": [
+    "睡成一座沙丘",
+    "近看大臉",
+    "醒來的巨貓"
+  ],
+  "steps": [
+    "先讓 Claude 當導演",
+    "排好每一秒",
+    "先決定貓長怎樣",
+    "畫出每個畫面",
+    "讓貓動起來",
+    "請 Claude 挑錯",
+    "配聲音、剪起來",
+    "下一支：拆你喜歡的片"
+  ],
+  "fixes": 15
+}

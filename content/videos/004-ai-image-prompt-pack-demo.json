@@ -46,5 +46,18 @@
     "kind": "product",
     "slug": "image-prompt-pack",
     "pitch": "完整 11 張生圖指令卡，每張都附實際畫出來的圖，貼進 ChatGPT 或 Gemini 就會畫。"
+  },
+  "card": {
+    "name": "一句話變縮圖",
+    "tool": "ChatGPT 或 Gemini",
+    "before": {
+      "label": "你打",
+      "text": "月薪 3 萬怎麼存到第一桶金"
+    },
+    "after": {
+      "label": "你拿到",
+      "src": "/shop/image-pack/img01.webp",
+      "alt": "AI 照指令畫出的黃底影片縮圖：大字「月薪3萬也能存」和拿著存錢筒的上班族"
+    }
   }
 }

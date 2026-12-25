@@ -35,5 +35,17 @@
   "kind": "product",
   "slug": "social-post-pack",
   "pitch": "12 組指令，從找題目、寫貼文到回留言。"
+ },
+ "card": {
+  "name": "酸民留言神回覆",
+  "tool": "ChatGPT、Gemini 或 Claude",
+  "before": {
+   "label": "酸民",
+   "text": "月薪三萬是要存什麼啦，房租就沒了"
+  },
+  "after": {
+   "label": "AI 幫你回",
+   "text": "真的，房租一扣就很緊。所以才說先存小錢，一百也算數。"
+  }
  }
 }

@@ -1,0 +1,48 @@
+{
+  "slug": "cat-07",
+  "approved": true,
+  "category": "cat",
+  "name": "末班車後的貓計程車",
+  "publishedAt": "2026-12-07",
+  "youtube": "TeP-mdsNyeg",
+  "instagram": "https://www.instagram.com/reel/DgpKrqPBPI3/",
+  "origin": "remake",
+  "images": [
+    {
+      "src": "/shop/packs/cat-07/k2b.webp",
+      "alt": "巨貓停在路邊",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-07/k1b.webp",
+      "alt": "招手攔車",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-07/kc.webp",
+      "alt": "計程車貓",
+      "w": 540,
+      "h": 959
+    }
+  ],
+  "pictures": 0,
+  "seconds": 9,
+  "order": [
+    "招手攔車",
+    "巨貓停在路邊",
+    "計程車貓"
+  ],
+  "steps": [
+    "先讓 Claude 當導演",
+    "排好每一秒",
+    "先決定貓長怎樣",
+    "畫出每個畫面",
+    "讓貓動起來",
+    "請 Claude 挑錯",
+    "配聲音、剪起來",
+    "下一支：拆你喜歡的片"
+  ],
+  "fixes": 15
+}

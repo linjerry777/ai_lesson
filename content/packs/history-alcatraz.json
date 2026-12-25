@@ -1,0 +1,82 @@
+{
+  "slug": "history-alcatraz",
+  "approved": true,
+  "category": "history",
+  "name": "穿越惡魔島訪問",
+  "publishedAt": "2026-12-20",
+  "youtube": "e0B4kuOi2cI",
+  "instagram": "https://www.instagram.com/reel/DhKTSjMBtR0/",
+  "origin": "original",
+  "images": [
+    {
+      "src": "/shop/packs/history-alcatraz/7.webp",
+      "alt": "拿到假頭的警衛",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-alcatraz/2.webp",
+      "alt": "做雨衣船的犯人",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-alcatraz/3.webp",
+      "alt": "收頭髮的理髮師",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-alcatraz/4.webp",
+      "alt": "聽手風琴的老犯人",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-alcatraz/5.webp",
+      "alt": "挖通風口的人",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-alcatraz/6.webp",
+      "alt": "巡房的警衛",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-alcatraz/8.webp",
+      "alt": "收到信的警察",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-alcatraz/9.webp",
+      "alt": "漂在海上的雨衣船",
+      "w": 720,
+      "h": 405
+    }
+  ],
+  "pictures": 8,
+  "seconds": 64,
+  "order": [
+    "做雨衣船的犯人",
+    "收頭髮的理髮師",
+    "聽手風琴的老犯人",
+    "挖通風口的人",
+    "巡房的警衛",
+    "拿到假頭的警衛",
+    "收到信的警察",
+    "漂在海上的雨衣船"
+  ],
+  "steps": [
+    "選題目、查清楚",
+    "寫 8 個人的台詞",
+    "設計人物和場景",
+    "幫每個人配聲音",
+    "讓人物開口",
+    "請 Claude 挑錯",
+    "上字幕、剪起來"
+  ],
+  "fixes": 12
+}

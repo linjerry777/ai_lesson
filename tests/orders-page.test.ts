@@ -14,6 +14,7 @@ const sessions = [
 const list = vi.fn(async ({ customer_details }: { customer_details: { email: string } }) =>
   ({ data: customer_details.email === 'buyer@example.com' ? sessions : [] }))
 
+vi.mock('@/lib/cart-orders', () => ({ cartOrdersForEmail: async () => [] }))
 vi.mock('stripe', () => {
   class FakeStripe { checkout = { sessions: { list } }; static errors = { StripeInvalidRequestError: class extends Error {} } }
   return { default: FakeStripe }

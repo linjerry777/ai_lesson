@@ -34,7 +34,7 @@ export default function Hero({ stats }: { stats: HeroStats }) {
             看各類對決 <ArrowDown size={16} aria-hidden="true" />
           </Link>
           <Link href="/shop" className="inline-flex min-h-12 items-center gap-2 border-2 border-[var(--ink)] bg-[var(--white)] px-5 text-sm font-bold transition hover:-translate-y-0.5 hover:shadow-[4px_4px_0_var(--ink)]">
-            工作流與課程 <ArrowRight size={16} aria-hidden="true" />
+            逛商店 <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>

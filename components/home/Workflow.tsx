@@ -36,8 +36,8 @@ export default function Workflow() {
               <a key={c.key} href={`#ch-${c.key}`} className="border-2 border-[var(--paper)] px-3 py-1.5 text-sm font-bold" style={{ background: c.color, color: c.ink }}>{c.name}</a>
             ))}
           </div>
-          <Link href="/shop/shorts-studio-kit" className="inline-flex min-h-12 items-center gap-2 self-start border-2 border-[var(--paper)] px-6 text-sm font-bold transition hover:bg-[var(--paper)] hover:text-[var(--ink)]">
-            這整套流程，就是工作流套件 <ArrowRight size={16} aria-hidden="true" />
+          <Link href="/shop" className="inline-flex min-h-12 items-center gap-2 self-start border-2 border-[var(--paper)] px-6 text-sm font-bold transition hover:bg-[var(--paper)] hover:text-[var(--ink)]">
+            做一支你的影片 <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>

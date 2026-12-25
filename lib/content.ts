@@ -34,7 +34,29 @@ export interface VideoNote {
   tools: { name: string; url: string; note?: string }[]
   /** 'free' → a free resource (email-gated download); 'product' → a shop product page. */
   cta: { kind: 'free' | 'product'; slug: string; pitch?: string }
+  /** Real before/after results. A note that has them uses the demo-first layout. */
+  demo?: NoteDemo
+  /** The product picture. A published note that has one is sold in /shop (lib/drops.ts). */
+  card?: VideoCard
+  /** What really went wrong while making it. */
+  pitfalls: { title: string; body: string }[]
 }
+
+/** One audio take: `peaks` are bar heights (0–100) for the waveform. */
+export interface AudioTake { label: string; src: string; seconds: number; peaks: number[]; note: string }
+export interface NoteDemo {
+  title: string
+  /** Where the samples came from. */
+  source: string
+  /** `collapse`: the pauses fold away when switching to the second take. */
+  audio: { title: string; collapse?: boolean; before: AudioTake; after: AudioTake }[]
+  fixes?: { title: string; note: string; items: { before: string; heard: string; fixed: string; after: string }[] }
+  image?: { title: string; src: string; alt: string; note: string }
+}
+
+/** One side of the product picture: an image or a few words. */
+export interface CardSide { label: string; text?: string; src?: string; alt?: string }
+export interface VideoCard { name: string; tool: string; gets?: string; /** Sells the cta product (a ready-made kit) instead of the note's prompts. */ kit?: boolean; before: CardSide; after: CardSide }
 
 /** Shown under the section body, as wide as the text column. */
 export interface NoteImage { src: string; alt: string; caption?: string }
@@ -89,6 +111,61 @@ function parseNoteImage(input: unknown, file: string): NoteImage {
   return { src, alt: str(raw, 'alt', file, 300), caption: optStr(raw, 'caption', file, 300) }
 }
 
+const DEMO_FILE_RE = /^\/(?:kits|notes)\/[a-z0-9-]+\/[a-z0-9._-]+\.(?:mp3|webp|jpg|png)$/
+
+function obj(raw: Raw, key: string, file: string): Raw {
+  const value = raw[key]
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) fail(file, `"${key}" must be an object`)
+  return value as Raw
+}
+function demoFile(raw: Raw, file: string) {
+  const src = str(raw, 'src', file, 200)
+  if (!DEMO_FILE_RE.test(src) || src.includes('..')) fail(file, '"demo" files must look like /kits/<folder>/<file> or /notes/<folder>/<file>')
+  return src
+}
+function parseTake(raw: Raw, file: string): AudioTake {
+  const { seconds, peaks } = raw
+  if (typeof seconds !== 'number' || !(seconds > 0)) fail(file, '"demo.audio.seconds" must be a positive number')
+  if (!Array.isArray(peaks) || peaks.length < 20 || peaks.some(p => typeof p !== 'number' || p < 0 || p > 100)) fail(file, '"demo.audio.peaks" must be 20+ numbers 0–100')
+  return { label: str(raw, 'label', file, 20), src: demoFile(raw, file), seconds, peaks: peaks as number[], note: str(raw, 'note', file, 200) }
+}
+function parseDemo(raw: Raw, file: string): NoteDemo {
+  const fixes = raw.fixes === undefined ? undefined : obj(raw, 'fixes', file)
+  const image = raw.image === undefined ? undefined : obj(raw, 'image', file)
+  return {
+    title: str(raw, 'title', file, 60),
+    source: str(raw, 'source', file, 300),
+    audio: arr(raw, 'audio', file).map(item => ({
+      title: str(item, 'title', file, 60), collapse: item.collapse === true,
+      before: parseTake(obj(item, 'before', file), file), after: parseTake(obj(item, 'after', file), file),
+    })),
+    ...(fixes && { fixes: {
+      title: str(fixes, 'title', file, 60), note: str(fixes, 'note', file, 300),
+      items: arr(fixes, 'items', file).map(item => ({
+        before: typeof item.before === 'string' ? item.before : '', heard: str(item, 'heard', file, 40),
+        fixed: str(item, 'fixed', file, 40), after: typeof item.after === 'string' ? item.after : '',
+      })),
+    } }),
+    ...(image && { image: { title: str(image, 'title', file, 60), src: demoFile(image, file), alt: str(image, 'alt', file, 300), note: str(image, 'note', file, 300) } }),
+  }
+}
+
+const CARD_IMAGE_RE = /^\/(?:notes|shop|kits)\/[a-z0-9-]+\/[a-z0-9._-]+\.(?:jpg|jpeg|png|webp)$/
+
+function parseSide(raw: Raw, file: string): CardSide {
+  const text = optStr(raw, 'text', file, 60)
+  const src = optStr(raw, 'src', file, 200)
+  if (Boolean(text) === Boolean(src)) fail(file, '"card" sides need either "text" or "src"')
+  if (src && (!CARD_IMAGE_RE.test(src) || src.includes('..'))) fail(file, '"card" images must look like /notes/<folder>/<file>')
+  return { label: str(raw, 'label', file, 12), text, src, alt: src ? str(raw, 'alt', file, 300) : undefined }
+}
+function parseCard(raw: Raw, file: string): VideoCard {
+  return {
+    name: str(raw, 'name', file, 16), tool: str(raw, 'tool', file, 30), gets: optStr(raw, 'gets', file, 30), kit: raw.kit === true,
+    before: parseSide(obj(raw, 'before', file), file), after: parseSide(obj(raw, 'after', file), file),
+  }
+}
+
 export function parseVideo(input: unknown, file: string): VideoNote {
   if (typeof input !== 'object' || input === null) fail(file, 'must be a JSON object')
   const raw = input as Raw
@@ -139,6 +216,9 @@ export function parseVideo(input: unknown, file: string): VideoNote {
       note: optStr(item, 'note', file, 200),
     })),
     cta: { kind: ctaRaw.kind as 'free' | 'product', slug: ctaSlug, pitch: optStr(ctaRaw, 'pitch', file, 200) },
+    ...(raw.demo !== undefined && { demo: parseDemo(obj(raw, 'demo', file), file) }),
+    ...(raw.card !== undefined && { card: parseCard(obj(raw, 'card', file), file) }),
+    pitfalls: arr(raw, 'pitfalls', file).map(item => ({ title: str(item, 'title', file, 80), body: str(item, 'body', file, 600) })),
   }
 }
 
@@ -235,3 +315,11 @@ export function getPublishedResources() {
 export function getResource(slug: string) {
   return getPublishedResources().find(resource => resource.slug === slug) ?? null
 }
+
+/** Private messages already sent out promise "prompts you can copy" for these videos, so their links keep that promise. */
+const PROMISED = ['x9', 'x10', 'x12', 'x13', 'x14', 'x15', 'x16', 'x17', 'x18', 'x19']
+export const getPromptVideos = () => getPublishedVideos().filter(video => PROMISED.includes(video.code) && video.prompts.length > 0)
+
+/** Where a retired note page now leads: its prompts if they were promised, else the free download or product of that video. */
+export const noteTarget = (video: VideoNote) =>
+  PROMISED.includes(video.code) ? `/free/prompts#${video.code}` : `${video.cta.kind === 'free' ? '/free' : '/shop'}/${video.cta.slug}`

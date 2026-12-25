@@ -6,6 +6,14 @@ Before working in this repo:
 2. Read `CURRENT_STATUS.md`.
 3. Run `git status --short` and `git log --oneline -5`.
 
+## 2026-12-25 the site is a store (Jerry; live)
+
+This overrides the older sections below wherever they disagree.
+- The home page is the shop. The whole site uses the white store look (`.store`); the Claude vs Codex theme, ON AIR bar, print look and studio block are off the pages.
+- Prices (Jerry): cat 99, history 149, anime 299, avatar 299. Paid files live in the private R2 bucket `jerry-store-packs`; after changing a pack run `node scripts/upload-packs.mjs <slug>`. Cart checkout uses `STRIPE_KIT_KEY`; close the store with `CART_ENABLED` in `lib/checkout.ts`.
+- Video notes are retired: `/videos/*` and `/v/<code>` redirect to what that video offered (`noteTarget` in `lib/content.ts`). Keep `content/videos/*.json`; the redirects need them. Removed components are in `../jerry-ai-kits/archive/video-notes-20261225`.
+- `/link?s=<platform>&c=<channel>` shows that channel's colour, film and newest uploads. Channels: `lib/link-channels.ts`; the same keys are listed in `next.config.mjs`.
+
 ## 2026-10-16 design + channel line-up (Jerry approved)
 
 - 2026-10-21 (Jerry): the site's theme is **Claude vs Codex** — Jerry lets two AIs run channels; Claude's team (訊號滿格 11:30, 麻糬QQ 19:30, 奶烙 口播 no slot) is on air, Codex's team is "OFF AIR, quota exhausted". 2026-10-21 later (Jerry): the homepage pairs channels by genre — 科技: 訊號滿格 vs Doro夫子, 娛樂: 麻糬QQ vs Doro公公 — comparing their latest YouTube uploads (public RSS, `lib/youtube.ts`, 30-min ISR); 奶烙 stands alone. Doro appears only on Codex's side (greyed, asleep). 小訊 introduces the free notes and the shop. Keep the Codex jokes playful and hedged (示意, "有人說是降智"), never stated as fact. Data: `CHANNELS` and `RIVALRY` in `lib/site.ts`. Status of every channel: `docs/channel-status-2026-10-17.md`.

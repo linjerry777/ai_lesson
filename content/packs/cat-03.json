@@ -1,0 +1,55 @@
+{
+  "slug": "cat-03",
+  "approved": true,
+  "category": "cat",
+  "name": "手心的河豚貓",
+  "publishedAt": "2026-12-04",
+  "youtube": "2TD9Pkw1VqU",
+  "instagram": "https://www.instagram.com/reel/Dgg0-Mqze5L/",
+  "origin": "remake",
+  "images": [
+    {
+      "src": "/shop/packs/cat-03/c4v2.webp",
+      "alt": "鼓成一顆球",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-03/c1.webp",
+      "alt": "手伸進溪水",
+      "w": 540,
+      "h": 960
+    },
+    {
+      "src": "/shop/packs/cat-03/c2.webp",
+      "alt": "掌心的小河豚貓",
+      "w": 540,
+      "h": 960
+    },
+    {
+      "src": "/shop/packs/cat-03/c3.webp",
+      "alt": "手指戳一下",
+      "w": 540,
+      "h": 960
+    }
+  ],
+  "pictures": 0,
+  "seconds": 11,
+  "order": [
+    "手伸進溪水",
+    "掌心的小河豚貓",
+    "手指戳一下",
+    "鼓成一顆球"
+  ],
+  "steps": [
+    "先讓 Claude 當導演",
+    "排好每一秒",
+    "先決定貓長怎樣",
+    "畫出每個畫面",
+    "讓貓動起來",
+    "請 Claude 挑錯",
+    "配聲音、剪起來",
+    "下一支：拆你喜歡的片"
+  ],
+  "fixes": 15
+}

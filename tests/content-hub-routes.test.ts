@@ -17,7 +17,7 @@ vi.mock('@/lib/supabase/server', () => {
 // Short links resolve against a fixed published note, independent of what is checked into content/.
 vi.mock('@/lib/content', async importOriginal => {
   const actual = await importOriginal<typeof import('@/lib/content')>()
-  return { ...actual, getVideoByCode: (code: string) => (code === '1' ? { slug: 'ai-short-video-factory', code: '1' } : null) }
+  return { ...actual, getVideoByCode: (code: string) => (code === '1' ? { slug: 'ai-short-video-factory', code: '1', cta: { kind: 'product', slug: 'shorts-studio-kit' } } : null) }
 })
 
 import { POST as postLead } from '@/app/api/leads/route'
@@ -79,18 +79,18 @@ describe('GET /v/[code]', () => {
     return shortLink(new NextRequest(url, { headers: { 'user-agent': ua } }), { params: Promise.resolve({ code }) })
   }
 
-  it('records the click, sets attribution and redirects to the note page', async () => {
+  it('records the click, sets attribution and opens what the video offered', async () => {
     const response = await call('http://localhost/v/1?s=yt')
     expect(response.status).toBe(307)
-    expect(response.headers.get('location')).toBe('http://localhost/videos/ai-short-video-factory')
+    expect(response.headers.get('location')).toBe('http://localhost/shop/shorts-studio-kit')
     expect(state.insert).toHaveBeenCalledWith({ video_code: '1', utm_source: 'youtube', utm_campaign: null })
-    expect(response.cookies.get('al_attr')?.value).toBe(encodeAttribution({ video: '1', source: 'youtube', medium: 'video', landing: '/videos/ai-short-video-factory' }))
+    expect(response.cookies.get('al_attr')?.value).toBe(encodeAttribution({ video: '1', source: 'youtube', medium: 'video', landing: '/shop/shorts-studio-kit' }))
   })
 
-  it('does not count crawlers and sends unknown codes to the video list', async () => {
+  it('does not count crawlers and sends unknown codes home', async () => {
     await call('http://localhost/v/1', 'facebookexternalhit/1.1')
     expect(state.insert).not.toHaveBeenCalled()
     const response = await call('http://localhost/v/999')
-    expect(response.headers.get('location')).toBe('http://localhost/videos')
+    expect(response.headers.get('location')).toBe('http://localhost/')
   })
 })

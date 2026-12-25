@@ -33,7 +33,7 @@ export default function VideoReel({ videos, labels, dark = false }: { videos: La
         const preview = i === 0 && visible && !playing
         return (
           <li key={video.id} className="w-[44%] shrink-0 snap-start sm:w-auto">
-            <div className={`relative aspect-[9/16] overflow-hidden border-2 border-[var(--ink)] bg-black ${i === 0 ? 'shadow-[4px_4px_0_var(--ink)]' : ''}`}>
+            <div className={`relative aspect-[9/16] overflow-hidden rounded-2xl border border-[var(--rule)] bg-black ${i === 0 ? '' : ''}`}>
               {clicked || preview ? (
                 <iframe
                   src={embed(video.id, !clicked)}
@@ -57,11 +57,11 @@ export default function VideoReel({ videos, labels, dark = false }: { videos: La
                   aria-label={`播放：${video.title}`}
                 >
                   {preview ? (
-                    <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full border-2 border-[var(--ink)] bg-white/90 px-2 py-1 text-[11px] font-black text-[var(--ink)] shadow-[2px_2px_0_var(--ink)]">
+                    <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full rounded-2xl border border-[var(--rule)] bg-white/90 px-2 py-1 text-[11px] font-black text-[var(--ink)]">
                       <Play size={12} className="fill-current" aria-hidden="true" />開聲音看
                     </span>
                   ) : (
-                    <span className="grid h-12 w-12 place-items-center rounded-full border-2 border-[var(--ink)] bg-white/90 text-[var(--ink)] shadow-[3px_3px_0_var(--ink)] transition group-hover:scale-110">
+                    <span className="grid h-12 w-12 place-items-center rounded-full rounded-2xl border border-[var(--rule)] bg-white/90 text-[var(--ink)] transition group-hover:scale-110">
                       <Play size={20} className="ml-0.5 fill-current" aria-hidden="true" />
                     </span>
                   )}

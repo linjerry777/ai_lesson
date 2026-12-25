@@ -1,0 +1,69 @@
+{
+  "slug": "cat-20",
+  "approved": true,
+  "category": "cat",
+  "name": "地鐵雙貓跳舞",
+  "publishedAt": "2026-12-11",
+  "youtube": "XaWzFLPJdMM",
+  "instagram": "https://www.instagram.com/reel/Dgyi_JNvJ6L/",
+  "origin": "remake",
+  "images": [
+    {
+      "src": "/shop/packs/cat-20/k5.webp",
+      "alt": "一起跳",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-20/k1.webp",
+      "alt": "一起踏步",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-20/k2.webp",
+      "alt": "白貓踢腿",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-20/k3.webp",
+      "alt": "虎斑貓張手",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-20/k4.webp",
+      "alt": "擊掌",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-20/kp.webp",
+      "alt": "兩隻貓合照",
+      "w": 540,
+      "h": 959
+    }
+  ],
+  "pictures": 0,
+  "seconds": 18,
+  "order": [
+    "一起踏步",
+    "白貓踢腿",
+    "虎斑貓張手",
+    "擊掌",
+    "一起跳",
+    "兩隻貓合照"
+  ],
+  "steps": [
+    "先讓 Claude 當導演",
+    "排好每一秒",
+    "先決定貓長怎樣",
+    "畫出每個畫面",
+    "讓貓動起來",
+    "請 Claude 挑錯",
+    "配聲音、剪起來",
+    "下一支：拆你喜歡的片"
+  ],
+  "fixes": 15
+}

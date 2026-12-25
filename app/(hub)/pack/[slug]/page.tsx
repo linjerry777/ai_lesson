@@ -64,32 +64,32 @@ export default async function PackPage({ params, searchParams }: { params: Promi
       <div className="mx-auto max-w-[1200px]">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
           <div>
-            <p className="font-mono text-[11px] font-bold tracking-[.16em] text-[var(--ink-2)]">{course ? 'COURSE' : 'PROMPT PACK'} · v{pack.version}</p>
+            <p className="text-[14px] font-bold text-[var(--ink-2)]">{course ? 'COURSE' : 'PROMPT PACK'} · v{pack.version}</p>
             <h1 className="mt-3 text-[clamp(32px,4.4vw,52px)] font-black leading-[1.08] tracking-[-.02em]">{pack.title}</h1>
             <p className="mt-3 text-[16px] leading-8 text-[var(--ink-2)]">{pack.intro}</p>
             <div className="mt-4 flex items-end gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/stickers/xun-explain.webp" alt="小訊" className="sticker-img h-[110px] w-auto shrink-0" />
-              <p className="relative mb-4 border-2 border-[var(--ink)] bg-white px-4 py-3 text-[14px] leading-6 shadow-[4px_4px_0_var(--ink)]">
+              <p className="relative mb-4 rounded-2xl border border-[var(--rule)] bg-white px-4 py-3 text-[14px] leading-6">
                 <b>小訊：</b>{course ? '一關一關來：複製指令貼給 Claude Code，做完對照綠色的「成功長這樣」，卡住就打開紅色的「卡住救援」。粉紅色的地方換成你的內容！' : '每一組都附「什麼時候用」和小提醒，按「看 AI 回覆範例」就知道 AI 會回什麼。粉紅色的地方記得換成你的內容！'}
               </p>
             </div>
             {pack.exampleNote && <p className="mt-1 text-[13px] leading-6 text-[var(--ink-2)]">ℹ️ {pack.exampleNote}</p>}
           </div>
 
-          <section className="border-2 border-[var(--ink)] bg-[#f5a524] p-5 shadow-[5px_5px_0_var(--ink)]" aria-labelledby="quickstart">
+          <section className="rounded-2xl border border-[var(--rule)] bg-[#f5a524] p-5" aria-labelledby="quickstart">
             <h2 id="quickstart" className="text-xl font-black">第一次用？照這 4 步</h2>
             <ol className="mt-3 space-y-2 text-[16px] leading-7">
               {pack.quickstart.map((step, i) => <li key={step}><b>{i + 1}.</b> {step}</li>)}
             </ol>
             {download && (
-              <a href={download} className="mt-4 flex min-h-12 items-center justify-center gap-2 border-2 border-[var(--ink)] bg-[var(--ink)] px-4 text-[15px] font-black text-white">
+              <a href={download} className="mt-4 flex min-h-12 rounded-full items-center justify-center gap-2 border border-[var(--rule)] bg-[var(--ink)] px-4 text-[15px] font-black text-white">
                 <Download size={17} aria-hidden="true" /> 下載 {item.file!.downloadName}
               </a>
             )}
             <div className="mt-4 flex flex-wrap gap-2">
               {links.map(link => (
-                <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center border-2 border-[var(--ink)] bg-white px-4 text-sm font-black">
+                <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 rounded-full items-center border border-[var(--rule)] bg-white px-4 text-sm font-black">
                   打開 {link.name} ↗
                 </a>
               ))}
@@ -100,7 +100,7 @@ export default async function PackPage({ params, searchParams }: { params: Promi
 
         <nav className="sticky top-16 z-30 -mx-4 mt-8 flex gap-2 overflow-x-auto border-y border-[var(--rule)] bg-[#f3f0e8]/95 px-4 py-2 backdrop-blur sm:mx-0 sm:px-0" aria-label="章節">
           {pack.sections.map((section, i) => (
-            <a key={section.title} href={`#s${i}`} className="shrink-0 rounded-full border border-[var(--ink)] bg-white px-3 py-1.5 text-sm font-bold">
+            <a key={section.title} href={`#s${i}`} className="shrink-0 rounded-full rounded-2xl border border-[var(--rule)] bg-white px-3 py-1.5 text-sm font-bold">
               {(section.title.split('｜')[1] ?? section.title).split('（')[0]}
             </a>
           ))}
@@ -117,9 +117,9 @@ export default async function PackPage({ params, searchParams }: { params: Promi
           </section>
         ))}
 
-        <footer className="mt-16 border-t-2 border-[var(--ink)] pt-6 text-[15px] leading-8 text-[var(--ink-2)]">
+        <footer className="mt-16 border-t border-[var(--rule)] pt-6 text-[15px] leading-8 text-[var(--ink-2)]">
           <p>{course ? '卡在救援指令也解決不了的地方，' : '用了覺得哪一組最有用、或想要新的格式，'}寄信到 <a href={`mailto:${SITE.contactEmail}`} className="underline">{SITE.contactEmail}</a>，{course ? '附上畫面截圖，我會回你。' : '下一版就加進來。'}</p>
-          <p className="mt-2"><Link href="/shop" className="underline">看其他工作流與課程 →</Link></p>
+          <p className="mt-2"><Link href="/shop" className="underline">逛商店 →</Link></p>
         </footer>
       </div>
     </main>

@@ -1,0 +1,82 @@
+{
+  "slug": "history-easterisland",
+  "approved": true,
+  "category": "history",
+  "name": "穿越復活節島訪問",
+  "publishedAt": "2026-12-12",
+  "youtube": "OuIVx9mRX98",
+  "instagram": "https://www.instagram.com/reel/Dg1ujJFTKjV/",
+  "origin": "original",
+  "images": [
+    {
+      "src": "/shop/packs/history-easterisland/3.webp",
+      "alt": "幫石像裝眼睛的祭司",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-easterisland/2.webp",
+      "alt": "讓石像走路的人",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-easterisland/4.webp",
+      "alt": "取名字的船長",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-easterisland/5.webp",
+      "alt": "生氣的島民",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-easterisland/6.webp",
+      "alt": "看到石像倒了的學者",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-easterisland/7.webp",
+      "alt": "兒子被抓走的父親",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-easterisland/8.webp",
+      "alt": "搬走石像的水手",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-easterisland/9.webp",
+      "alt": "博物館裡的石像",
+      "w": 720,
+      "h": 405
+    }
+  ],
+  "pictures": 8,
+  "seconds": 59,
+  "order": [
+    "讓石像走路的人",
+    "幫石像裝眼睛的祭司",
+    "取名字的船長",
+    "生氣的島民",
+    "看到石像倒了的學者",
+    "兒子被抓走的父親",
+    "搬走石像的水手",
+    "博物館裡的石像"
+  ],
+  "steps": [
+    "選題目、查清楚",
+    "寫 8 個人的台詞",
+    "設計人物和場景",
+    "幫每個人配聲音",
+    "讓人物開口",
+    "請 Claude 挑錯",
+    "上字幕、剪起來"
+  ],
+  "fixes": 12
+}

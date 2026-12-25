@@ -47,10 +47,10 @@ export default function LeadForm({ resource, title, submitLabel = '免費取得'
 
   if (state.kind === 'ready') {
     return (
-      <div className="border-2 border-[var(--ink)] bg-[var(--white)] p-5" role="status">
+      <div className="rounded-2xl border border-[var(--rule)] bg-[var(--white)] p-5" role="status">
         <p className="text-sm font-bold">已開始下載「{title}」</p>
         <p className="mt-2 text-xs leading-6 text-[var(--ink-2)]">沒有自動下載的話，點下面的按鈕。連結 10 分鐘內有效；之後用同一個 Email 再填一次即可重新下載新版。</p>
-        <a href={state.url} className="mt-4 inline-flex min-h-11 items-center gap-2 bg-[var(--ink)] px-5 text-sm font-bold text-[var(--paper)]">
+        <a href={state.url} className="mt-4 inline-flex min-h-11 rounded-full items-center gap-2 bg-[var(--ink)] px-5 text-sm font-bold text-[var(--paper)]">
           <Download size={16} aria-hidden="true" />下載檔案
         </a>
       </div>
@@ -71,12 +71,12 @@ export default function LeadForm({ resource, title, submitLabel = '免費取得'
           placeholder="你的 Email"
           value={email}
           onChange={event => setEmail(event.target.value)}
-          className="min-h-12 w-full min-w-0 border-2 border-[var(--ink)] bg-[var(--white)] px-4 text-base placeholder:text-[#8d887c] focus:outline-none focus:ring-4 focus:ring-[#121212]/15"
+          className="min-h-12 w-full min-w-0 rounded-2xl border border-[var(--rule)] bg-[var(--white)] px-4 text-base placeholder:text-[#8d887c] focus:outline-none focus:ring-4 focus:ring-[#121212]/15"
         />
         <button
           type="submit"
           disabled={sending}
-          className="group inline-flex min-h-12 items-center justify-center gap-2 border-2 border-[var(--ink)] bg-[var(--ink)] px-7 text-sm font-bold tracking-[.06em] text-[var(--paper)] shadow-[4px_4px_0_var(--red)] transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_var(--red)] disabled:opacity-60"
+          className="group inline-flex min-h-12 rounded-full items-center justify-center gap-2 border border-[var(--rule)] bg-[var(--ink)] px-7 text-sm font-bold tracking-[.06em] text-[var(--paper)] transition hover:-translate-y-0.5 disabled:opacity-60"
         >
           {sending ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
           {sending ? '處理中…' : submitLabel}

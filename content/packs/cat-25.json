@@ -1,0 +1,62 @@
+{
+  "slug": "cat-25",
+  "approved": true,
+  "category": "cat",
+  "name": "自動洗貓機",
+  "publishedAt": "2026-12-12",
+  "youtube": "lzYTA6jb9MA",
+  "instagram": "https://www.instagram.com/reel/Dg1TudDBqvL/",
+  "origin": "remake",
+  "images": [
+    {
+      "src": "/shop/packs/cat-25/k5.webp",
+      "alt": "吹成一顆毛球",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-25/kc.webp",
+      "alt": "坐進洗貓機",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-25/k2.webp",
+      "alt": "滿身泡泡",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-25/k3.webp",
+      "alt": "滾輪按摩臉",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-25/k4c.webp",
+      "alt": "沖成落湯貓",
+      "w": 540,
+      "h": 960
+    }
+  ],
+  "pictures": 0,
+  "seconds": 14,
+  "order": [
+    "坐進洗貓機",
+    "滿身泡泡",
+    "滾輪按摩臉",
+    "沖成落湯貓",
+    "吹成一顆毛球"
+  ],
+  "steps": [
+    "先讓 Claude 當導演",
+    "排好每一秒",
+    "先決定貓長怎樣",
+    "畫出每個畫面",
+    "讓貓動起來",
+    "請 Claude 挑錯",
+    "配聲音、剪起來",
+    "下一支：拆你喜歡的片"
+  ],
+  "fixes": 15
+}

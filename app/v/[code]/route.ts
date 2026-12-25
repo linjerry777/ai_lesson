@@ -1,8 +1,8 @@
 // Spoken / pinned-comment short link: /v/12 or /v/12?s=yt
-// Records a click, remembers which video sent the visitor, then redirects to the note page.
+// Records a click, remembers which video sent the visitor, then opens what the video offered.
 
 import { NextRequest, NextResponse } from 'next/server'
-import { getVideoByCode } from '@/lib/content'
+import { getVideoByCode, noteTarget } from '@/lib/content'
 import { createServiceClient } from '@/lib/supabase/server'
 import {
   ATTRIBUTION_COOKIE, attributionCookieOptions, encodeAttribution, isLikelyBot, sanitizeAttribution,
@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic'
 export async function GET(request: NextRequest, { params }: { params: Promise<{ code: string }> }) {
   const { code } = await params
   const video = getVideoByCode(code)
-  if (!video) return NextResponse.redirect(new URL('/videos', request.url))
+  if (!video) return NextResponse.redirect(new URL('/', request.url))
 
   const search = request.nextUrl.searchParams
   const attribution = sanitizeAttribution({
@@ -23,7 +23,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     medium: search.get('utm_medium') ?? 'video',
     campaign: search.get('utm_campaign'),
     content: search.get('utm_content'),
-    landing: `/videos/${video.slug}`,
+    landing: noteTarget(video).split('#')[0],
   })
 
   if (!isLikelyBot(request.headers.get('user-agent'))) {
@@ -33,7 +33,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     if (error) console.error('[v] click insert failed')
   }
 
-  const response = NextResponse.redirect(new URL(`/videos/${video.slug}`, request.url))
+  const response = NextResponse.redirect(new URL(noteTarget(video), request.url))
   response.cookies.set(ATTRIBUTION_COOKIE, encodeAttribution(attribution), attributionCookieOptions)
   response.headers.set('Cache-Control', 'no-store')
   return response

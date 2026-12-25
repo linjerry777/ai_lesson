@@ -1,40 +1,19 @@
-import Channels, { type Feeds } from '@/components/home/Channels'
-import FreeSection from '@/components/home/FreeSection'
-import Hero from '@/components/home/Hero'
-import Shop from '@/components/home/Shop'
-import Studio from '@/components/home/Studio'
-import Workflow from '@/components/home/Workflow'
-import { getPublishedResources, getPublishedVideos } from '@/lib/content'
-import { CODEX_CHANNELS, YOUTUBE_IDS } from '@/lib/site'
-import { daysSince, latestVideos } from '@/lib/youtube'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+import ShopFront from '@/components/store/ShopFront'
+import { getPublishedResources } from '@/lib/content'
 
-// The match section reads the channels' YouTube feeds; rebuild at most every 30 minutes.
-export const revalidate = 1800
-
-async function loadFeeds(): Promise<Feeds> {
-  const ids: [string, string][] = [...Object.entries(YOUTUBE_IDS), ...CODEX_CHANNELS.map(c => [c.key, c.youtubeId] as [string, string])]
-  const results = await Promise.all(ids.map(([, id]) => latestVideos(id, 3)))
-  return Object.fromEntries(ids.map(([key], i) => [key, results[i]]))
-}
-
-export default async function Home() {
-  const notes = getPublishedVideos().slice(0, 3).map(v => ({ slug: v.slug, code: v.code, title: v.title, publishedAt: v.publishedAt }))
-  const first = getPublishedResources()[0]
-  const resource = first ? { slug: first.slug, title: first.title, summary: first.summary, format: first.format } : null
-  const feeds = await loadFeeds()
-  // eslint-disable-next-line react-hooks/purity -- server render time, refreshed by ISR
-  const now = Date.now()
-  const claudeToday = Object.keys(YOUTUBE_IDS).flatMap(key => feeds[key] ?? []).filter(v => daysSince(v.publishedAt, now) < 1).length
-  const codexLatest = CODEX_CHANNELS.flatMap(c => feeds[c.key]?.slice(0, 1) ?? []).map(v => daysSince(v.publishedAt, now))
-  const codexIdleDays = codexLatest.length ? Math.min(...codexLatest) : null
+/** The home page is the shop, plus one free thing for people who are not ready to buy. */
+export default function Home() {
+  const resource = getPublishedResources()[0]
   return (
-    <main>
-      <Hero stats={{ claudeToday, codexIdleDays }} />
-      <Channels feeds={feeds} now={now} />
-      <FreeSection notes={notes} resource={resource} />
-      <Shop />
-      <Workflow />
-      <Studio />
-    </main>
+    <ShopFront>
+      {resource && (
+        <Link href={`/free/${resource.slug}`} className="group mt-16 flex flex-wrap items-center justify-between gap-5 rounded-[28px] bg-[var(--tile)] p-7 sm:p-10 lg:mt-20">
+          <span><span className="block text-[26px] font-black leading-tight lg:text-[32px]">先拿免費的試試</span><span className="mt-2 block text-[17px] text-[var(--ink-2)]">{resource.title}</span></span>
+          <span className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--ink)] px-7 text-[17px] font-black text-white transition group-hover:bg-[var(--buy)]">免費下載 <ArrowRight size={18} aria-hidden="true" /></span>
+        </Link>
+      )}
+    </ShopFront>
   )
 }

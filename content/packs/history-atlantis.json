@@ -1,0 +1,82 @@
+{
+  "slug": "history-atlantis",
+  "approved": true,
+  "category": "history",
+  "name": "穿越亞特蘭提斯訪問",
+  "publishedAt": "2026-12-17",
+  "youtube": "ZcdEmHJVSUE",
+  "instagram": "https://www.instagram.com/reel/DhCnILpMY_N/",
+  "origin": "original",
+  "images": [
+    {
+      "src": "/shop/packs/history-atlantis/7.webp",
+      "alt": "海景第一排的貴婦",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-atlantis/2.webp",
+      "alt": "海神廟的祭司",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-atlantis/3.webp",
+      "alt": "大象管理員",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-atlantis/4.webp",
+      "alt": "城牆工匠",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-atlantis/5.webp",
+      "alt": "抓公牛的國王",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-atlantis/6.webp",
+      "alt": "要打雅典的將軍",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-atlantis/8.webp",
+      "alt": "寫書的老先生",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-atlantis/9.webp",
+      "alt": "沉下去的島",
+      "w": 720,
+      "h": 405
+    }
+  ],
+  "pictures": 8,
+  "seconds": 64,
+  "order": [
+    "海神廟的祭司",
+    "大象管理員",
+    "城牆工匠",
+    "抓公牛的國王",
+    "要打雅典的將軍",
+    "海景第一排的貴婦",
+    "寫書的老先生",
+    "沉下去的島"
+  ],
+  "steps": [
+    "選題目、查清楚",
+    "寫 8 個人的台詞",
+    "設計人物和場景",
+    "幫每個人配聲音",
+    "讓人物開口",
+    "請 Claude 挑錯",
+    "上字幕、剪起來"
+  ],
+  "fixes": 12
+}

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import LoginForm from '@/app/login/LoginForm'
+import { cartOrdersForEmail } from '@/lib/cart-orders'
 import { ordersForEmail } from '@/lib/kit-orders'
 import { SITE } from '@/lib/site'
 import { createClient } from '@/lib/supabase/server'
@@ -25,7 +26,6 @@ export default async function OrdersPage() {
   return (
     <main className="px-4 pb-28 pt-12 sm:px-8 sm:pt-16">
       <div className="mx-auto max-w-2xl">
-        <p className="font-mono text-[11px] font-bold tracking-[.16em] text-[var(--ink-2)]">MY ORDERS</p>
         <h1 className="mt-3 text-[clamp(30px,5vw,44px)] font-black leading-tight">找回購買內容</h1>
 
         {!email ? (
@@ -45,8 +45,12 @@ export default async function OrdersPage() {
 }
 
 export async function OrderList({ email }: { email: string }) {
-  const orders = await ordersForEmail(email)
-  if (orders === null) {
+  const [kits, carts] = await Promise.all([ordersForEmail(email), cartOrdersForEmail(email)])
+  const orders = [
+    ...(kits ?? []).map(order => ({ sessionId: order.sessionId, createdAt: order.createdAt ?? 0, name: order.product.name })),
+    ...(carts ?? []).map(order => ({ sessionId: order.sessionId, createdAt: order.createdAt, name: order.packs.map(pack => pack.name).join('、') })),
+  ].sort((a, b) => b.createdAt - a.createdAt)
+  if (!orders.length && (kits === null || carts === null)) {
     return <p className="mt-6 text-[16px] leading-8 text-[var(--ink-2)]">暫時查不到訂單，請過一分鐘重新整理；一直不行請來信 {SITE.contactEmail}。</p>
   }
   return (
@@ -56,9 +60,9 @@ export async function OrderList({ email }: { email: string }) {
         <ul className="mt-6 space-y-3">
           {orders.map(order => (
             <li key={order.sessionId}>
-              <Link href={`/thanks?session_id=${encodeURIComponent(order.sessionId)}`} className="group flex items-center justify-between gap-4 border-2 border-[var(--ink)] bg-white p-4 shadow-[4px_4px_0_var(--ink)] transition hover:-translate-y-0.5">
+              <Link href={`/thanks?session_id=${encodeURIComponent(order.sessionId)}`} className="group flex items-center justify-between gap-4 rounded-2xl border border-[var(--rule)] bg-white p-4 transition hover:-translate-y-0.5">
                 <span>
-                  <span className="block text-lg font-black">{order.product.name}</span>
+                  <span className="block text-lg font-black">{order.name}</span>
                   <span className="text-sm text-[var(--ink-2)]">{date(order.createdAt)} 購買</span>
                 </span>
                 <span className="inline-flex shrink-0 items-center gap-1 text-sm font-black">打開 <ArrowRight size={16} className="transition group-hover:translate-x-0.5" aria-hidden="true" /></span>

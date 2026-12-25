@@ -1,0 +1,79 @@
+{
+  "slug": "anime-fight",
+  "approved": true,
+  "category": "anime",
+  "name": "動漫打戲：7 種畫風",
+  "publishedAt": "2026-12-24",
+  "youtube": "hEgjLev63Ls",
+  "instagram": "https://www.instagram.com/reel/DhVGtf6O_jN/",
+  "origin": "original",
+  "images": [
+    {
+      "src": "/shop/packs/anime-fight/s6.webp",
+      "alt": "第 6 段：黑底線條",
+      "w": 540,
+      "h": 759
+    },
+    {
+      "src": "/shop/packs/anime-fight/s1.webp",
+      "alt": "第 1 段：藏書殿",
+      "w": 720,
+      "h": 480
+    },
+    {
+      "src": "/shop/packs/anime-fight/s2.webp",
+      "alt": "第 2 段：紫色版畫",
+      "w": 540,
+      "h": 579
+    },
+    {
+      "src": "/shop/packs/anime-fight/s3.webp",
+      "alt": "第 3 段：霓虹跑道",
+      "w": 540,
+      "h": 586
+    },
+    {
+      "src": "/shop/packs/anime-fight/s4.webp",
+      "alt": "第 4 段：立體紙雕",
+      "w": 540,
+      "h": 560
+    },
+    {
+      "src": "/shop/packs/anime-fight/s5.webp",
+      "alt": "第 5 段：真人雨夜街",
+      "w": 540,
+      "h": 610
+    },
+    {
+      "src": "/shop/packs/anime-fight/s7.webp",
+      "alt": "第 7 段：雲上玻璃決戰",
+      "w": 540,
+      "h": 610
+    }
+  ],
+  "pictures": 7,
+  "seconds": 39,
+  "order": [
+    "第 1 段：藏書殿",
+    "第 2 段：紫色版畫",
+    "第 3 段：霓虹跑道",
+    "第 4 段：立體紙雕",
+    "第 5 段：真人雨夜街",
+    "第 6 段：黑底線條",
+    "第 7 段：雲上玻璃決戰"
+  ],
+  "steps": [
+    "先讓 Claude 當動作導演",
+    "研究好看的打鬥",
+    "創造兩個角色",
+    "畫角色設定圖",
+    "排打鬥流程",
+    "排鏡頭",
+    "變成影片指令",
+    "換一個世界",
+    "找音樂",
+    "踩點：讓拳頭打在鼓上",
+    "最後檢查、接回開頭"
+  ],
+  "fixes": 21
+}

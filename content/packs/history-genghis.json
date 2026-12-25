@@ -1,0 +1,82 @@
+{
+  "slug": "history-genghis",
+  "approved": true,
+  "category": "history",
+  "name": "穿越蒙古找成吉思汗的墓",
+  "publishedAt": "2026-12-13",
+  "youtube": "UaSOJ6oDg4c",
+  "instagram": "https://www.instagram.com/reel/Dg4QnPmyOai/",
+  "origin": "original",
+  "images": [
+    {
+      "src": "/shop/packs/history-genghis/8.webp",
+      "alt": "守墓的士兵",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-genghis/2.webp",
+      "alt": "弄丟犯人的守衛",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-genghis/3.webp",
+      "alt": "改口的鄰居太太",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-genghis/4.webp",
+      "alt": "扣貨的總督",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-genghis/5.webp",
+      "alt": "逃難的商人",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-genghis/6.webp",
+      "alt": "被問長生藥的道長",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-genghis/7.webp",
+      "alt": "不敢說的御醫",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-genghis/9.webp",
+      "alt": "沒人找到的墓",
+      "w": 720,
+      "h": 405
+    }
+  ],
+  "pictures": 8,
+  "seconds": 58,
+  "order": [
+    "弄丟犯人的守衛",
+    "改口的鄰居太太",
+    "扣貨的總督",
+    "逃難的商人",
+    "被問長生藥的道長",
+    "不敢說的御醫",
+    "守墓的士兵",
+    "沒人找到的墓"
+  ],
+  "steps": [
+    "選題目、查清楚",
+    "寫 8 個人的台詞",
+    "設計人物和場景",
+    "幫每個人配聲音",
+    "讓人物開口",
+    "請 Claude 挑錯",
+    "上字幕、剪起來"
+  ],
+  "fixes": 12
+}

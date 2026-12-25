@@ -5,10 +5,10 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ailesson-tw
 
 export const SITE = {
   name: 'JERRY.AI',
-  manifesto: '一個人，兩個 AI，每天自動開播。',
+  manifesto: '影片你也能做',
   tagline: '把 AI 工作流做成你也能跑起來的東西',
   description:
-    '一個人讓 Claude 和 Codex 各自經營頻道，看誰撐得久。這裡有每支影片的重點筆記、可直接複製的 prompt、免費教學，以及照著貼就能跑的 AI 工作流套件。',
+    '把做影片時跟 Claude 的對話整理成 prompt，照著貼就能做一支。也有免費教學可以先試。',
   contactEmail: 'g9898152@gmail.com',
   studioUrl: 'https://jerry-ai-studio-two.vercel.app/',
 }
@@ -133,7 +133,7 @@ export function slotLabel(c: Channel) {
 export const NAV = [
   { href: '/#channels', label: '頻道', code: 'CHANNELS' },
   { href: '/free', label: '免費教學', code: 'FREE' },
-  { href: '/shop', label: '工作流與課程', code: 'SHOP' },
+  { href: '/shop', label: '商店', code: 'SHOP' },
   { href: '/#studio', label: '接案', code: 'STUDIO' },
 ]
 
@@ -144,3 +144,6 @@ export function getChannel(key: string) {
 export function pad2(n: number) {
   return String(n).padStart(2, '0')
 }
+
+/** Jerry's referral link. Always labelled "(affiliate link)" where it is shown. */
+export const HIGGSFIELD_URL = 'https://higgsfield.ai?fpr=jerry-ceb2d1'

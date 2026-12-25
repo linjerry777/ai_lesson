@@ -1,0 +1,55 @@
+{
+  "slug": "cat-40",
+  "approved": true,
+  "category": "cat",
+  "name": "機艙倒水珠球",
+  "publishedAt": "2026-12-16",
+  "youtube": "hNj-Is_r8tM",
+  "instagram": "https://www.instagram.com/reel/Dg_mfnIMDF-/",
+  "origin": "remake",
+  "images": [
+    {
+      "src": "/shop/packs/cat-40/k3.webp",
+      "alt": "躺在珠球海",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-40/k1.webp",
+      "alt": "打開黃色大桶",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-40/k2.webp",
+      "alt": "珠球灑向海面",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-40/kc.webp",
+      "alt": "兩隻貓合照",
+      "w": 540,
+      "h": 959
+    }
+  ],
+  "pictures": 0,
+  "seconds": 14,
+  "order": [
+    "打開黃色大桶",
+    "珠球灑向海面",
+    "躺在珠球海",
+    "兩隻貓合照"
+  ],
+  "steps": [
+    "先讓 Claude 當導演",
+    "排好每一秒",
+    "先決定貓長怎樣",
+    "畫出每個畫面",
+    "讓貓動起來",
+    "請 Claude 挑錯",
+    "配聲音、剪起來",
+    "下一支：拆你喜歡的片"
+  ],
+  "fixes": 15
+}

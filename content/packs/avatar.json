@@ -1,0 +1,26 @@
+{
+  "slug": "avatar",
+  "approved": true,
+  "category": "avatar",
+  "name": "數字人分身",
+  "publishedAt": "2026-12-23",
+  "youtube": "cZQoWnPFOVM",
+  "instagram": "https://www.instagram.com/reel/DhNEyIVPRpR/",
+  "origin": "original",
+  "images": [],
+  "pictures": 0,
+  "seconds": 10,
+  "order": [],
+  "steps": [
+    "先想清楚他是誰",
+    "做出那張臉",
+    "換成你自己",
+    "寫一段像人講的稿",
+    "錄聲音",
+    "讓他開口",
+    "請 Claude 挑錯",
+    "剪成一支片",
+    "下一支，10 分鐘開始"
+  ],
+  "fixes": 13
+}

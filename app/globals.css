@@ -129,3 +129,25 @@ html { scroll-padding-top: 84px; }
 }
 @keyframes clash-flicker { 50% { scale: 1.25; opacity: .85; } }
 @media (prefers-reduced-motion: reduce) { .beam-push, .beam-claude, .beam-codex, .clash-point { animation: none; } }
+
+/* ── Store pages (/shop, /checkout, /orders, /thanks): white, rounded, picture first ── */
+.hub:has(.store) {
+  --paper: #fff;
+  --ink: #17171b;
+  --ink-2: #62626b;
+  --rule: #e7e7ea;
+  --tile: #f4f4f5;
+  --buy: #e2261b;
+  --red: #e2261b;
+  --white: #fff;
+  --paper-2: #f4f4f5;
+}
+.hub:has(.store)::before { display: none; }
+.store-strip { scrollbar-width: none; }
+.store-strip::-webkit-scrollbar { display: none; }
+.cart-panel { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(420px, 100vw); max-width: none; }
+.cart-panel::backdrop { background: rgba(23, 23, 27, .45); }
+@media (prefers-reduced-motion: no-preference) {
+  .cart-panel[open] { animation: cart-in .3s cubic-bezier(.16, 1, .3, 1); }
+  @keyframes cart-in { from { translate: 100% 0; } }
+}

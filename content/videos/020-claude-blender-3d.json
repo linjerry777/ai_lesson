@@ -59,5 +59,18 @@
     "kind": "free",
     "slug": "claude-handoff-kit",
     "pitch": "一段 3D 要試算、改腳本、再重算好幾輪，對話滿了也不怕：先拿這份交接檔模板，把「做到哪」寫成檔案，換新對話也能接著做。"
+  },
+  "card": {
+    "name": "打字變 3D 動畫",
+    "tool": "Claude Code 和 Blender",
+    "before": {
+      "label": "內容",
+      "text": "一顆麻糬，一格一格跳上方柱"
+    },
+    "after": {
+      "label": "算出來",
+      "src": "/notes/x19/frames.jpg",
+      "alt": "Blender 照腳本算出的 3D 片四格：白色麻糬跳上四根方柱，踩過的變橘色"
+    }
   }
 }

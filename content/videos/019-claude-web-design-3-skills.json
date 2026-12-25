@@ -67,5 +67,19 @@
     "kind": "free",
     "slug": "claude-handoff-kit",
     "pitch": "改網頁常常要跟 Claude 來回好幾輪，對話滿了也不怕：先拿這份交接檔模板，把「改到哪」寫成檔案，換新對話也能接著改。"
+  },
+  "card": {
+    "name": "網頁少一點 AI 味",
+    "tool": "Claude Code",
+    "before": {
+      "label": "之前",
+      "src": "/notes/x18/before.webp",
+      "alt": "沒讀設計 skill 做出的咖啡豆網站：米色底、襯線大標、陶土橘"
+    },
+    "after": {
+      "label": "之後",
+      "src": "/notes/x18/after.webp",
+      "alt": "先讀三個設計 skill 做出的咖啡豆網站：青灰底，十二顆豆子從生豆綠排到深焙"
+    }
   }
 }

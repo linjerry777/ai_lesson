@@ -3,9 +3,9 @@ import type { ShowcaseScenario } from '@/lib/showcase'
 /** One tested scenario: what was put in, and excerpts / images of what came out. */
 export default function Showcase({ scenario, index }: { scenario: ShowcaseScenario; index: number }) {
   return (
-    <section className="border-2 border-[var(--ink)] bg-white shadow-[6px_6px_0_var(--ink)]" aria-label={`實測情境 ${index + 1}`}>
-      <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b-2 border-[var(--ink)] bg-[#f3f0e8] px-4 py-3 sm:px-5">
-        <span className="bg-[var(--ink)] px-2 py-0.5 font-mono text-[11px] font-bold tracking-[.12em] text-white">實測 {index + 1}</span>
+    <section className="rounded-2xl border border-[var(--rule)] bg-white" aria-label={`實測情境 ${index + 1}`}>
+      <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-[var(--rule)] bg-[#f3f0e8] px-4 py-3 sm:px-5">
+        <span className="bg-[var(--ink)] px-2 py-0.5 text-[14px] font-bold text-white">實測 {index + 1}</span>
         <h3 className="text-lg font-black">{scenario.title}</h3>
         <p className="w-full text-[13px] leading-6 text-[var(--ink-2)]">{scenario.setup}</p>
       </header>
@@ -23,12 +23,12 @@ export default function Showcase({ scenario, index }: { scenario: ShowcaseScenar
               <div className={`grid gap-2 ${block.images.length >= 4 ? 'grid-cols-2 sm:grid-cols-4' : block.images.length === 3 ? 'grid-cols-3' : block.images.length === 2 ? 'grid-cols-2' : ''}`}>
                 {block.images.map(image => (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img key={image.src} src={image.src} alt={image.alt} loading="lazy" className="w-full border border-[var(--ink)] bg-[#f3f0e8]" />
+                  <img key={image.src} src={image.src} alt={image.alt} loading="lazy" className="w-full rounded-2xl border border-[var(--rule)] bg-[#f3f0e8]" />
                 ))}
               </div>
             )}
             {block.video && (
-              <video className="mx-auto aspect-[9/16] w-full max-w-[260px] border-2 border-[var(--ink)] bg-black" controls preload="none" playsInline poster={block.video.poster}>
+              <video className="mx-auto aspect-[9/16] w-full max-w-[260px] rounded-2xl border border-[var(--rule)] bg-black" controls preload="none" playsInline poster={block.video.poster}>
                 <source src={block.video.src} type="video/mp4" />
               </video>
             )}

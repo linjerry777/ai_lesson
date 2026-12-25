@@ -1,0 +1,55 @@
+{
+  "slug": "cat-21",
+  "approved": true,
+  "category": "cat",
+  "name": "吹風機小貓",
+  "publishedAt": "2026-12-11",
+  "youtube": "rT6dRp312XQ",
+  "instagram": "https://www.instagram.com/reel/Dgyu3MSpBFb/",
+  "origin": "remake",
+  "images": [
+    {
+      "src": "/shop/packs/cat-21/k3.webp",
+      "alt": "飄在半空",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-21/k1.webp",
+      "alt": "盯著吹風機",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-21/k2.webp",
+      "alt": "被風吹起來",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-21/kc.webp",
+      "alt": "洗手台上的貓",
+      "w": 540,
+      "h": 959
+    }
+  ],
+  "pictures": 0,
+  "seconds": 15,
+  "order": [
+    "盯著吹風機",
+    "被風吹起來",
+    "飄在半空",
+    "洗手台上的貓"
+  ],
+  "steps": [
+    "先讓 Claude 當導演",
+    "排好每一秒",
+    "先決定貓長怎樣",
+    "畫出每個畫面",
+    "讓貓動起來",
+    "請 Claude 挑錯",
+    "配聲音、剪起來",
+    "下一支：拆你喜歡的片"
+  ],
+  "fixes": 15
+}

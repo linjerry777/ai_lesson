@@ -45,7 +45,7 @@ export default function SiteFooter() {
           <span className="flex gap-5">
             <Link href="/privacy" className="hover:text-white">隱私權</Link>
             <Link href="/terms" className="hover:text-white">條款</Link>
-            <Link href="/refund" className="hover:text-white">退費</Link>
+            <Link href="/refund" className="hover:text-white">退款說明</Link>
           </span>
         </div>
       </div>

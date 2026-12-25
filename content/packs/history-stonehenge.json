@@ -1,0 +1,82 @@
+{
+  "slug": "history-stonehenge",
+  "approved": true,
+  "category": "history",
+  "name": "穿越巨石陣訪問",
+  "publishedAt": "2026-12-16",
+  "youtube": "RrlYF451eqE",
+  "instagram": "https://www.instagram.com/reel/DhAAlxWhi8X/",
+  "origin": "original",
+  "images": [
+    {
+      "src": "/shop/packs/history-stonehenge/2.webp",
+      "alt": "看太陽的長老",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-stonehenge/3.webp",
+      "alt": "拖石頭的人",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-stonehenge/4.webp",
+      "alt": "烤豬大廚",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-stonehenge/5.webp",
+      "alt": "寫書的修士",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-stonehenge/6.webp",
+      "alt": "敲石頭的遊客",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-stonehenge/7.webp",
+      "alt": "買下巨石陣的人",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-stonehenge/8.webp",
+      "alt": "德魯伊",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-stonehenge/9.webp",
+      "alt": "日出的巨石陣",
+      "w": 720,
+      "h": 405
+    }
+  ],
+  "pictures": 8,
+  "seconds": 63,
+  "order": [
+    "看太陽的長老",
+    "拖石頭的人",
+    "烤豬大廚",
+    "寫書的修士",
+    "敲石頭的遊客",
+    "買下巨石陣的人",
+    "德魯伊",
+    "日出的巨石陣"
+  ],
+  "steps": [
+    "選題目、查清楚",
+    "寫 8 個人的台詞",
+    "設計人物和場景",
+    "幫每個人配聲音",
+    "讓人物開口",
+    "請 Claude 挑錯",
+    "上字幕、剪起來"
+  ],
+  "fixes": 12
+}

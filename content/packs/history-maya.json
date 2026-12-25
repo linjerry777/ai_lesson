@@ -1,0 +1,82 @@
+{
+  "slug": "history-maya",
+  "approved": true,
+  "category": "history",
+  "name": "穿越馬雅訪問",
+  "publishedAt": "2026-12-15",
+  "youtube": "8W8ckDFDl6U",
+  "instagram": "https://www.instagram.com/reel/Dg9YYehxr1i/",
+  "origin": "original",
+  "images": [
+    {
+      "src": "/shop/packs/history-maya/8.webp",
+      "alt": "留下來的國王",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-maya/2.webp",
+      "alt": "求雨的祭司",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-maya/3.webp",
+      "alt": "刻石碑的工匠",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-maya/4.webp",
+      "alt": "砍樹燒石灰的女人",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-maya/5.webp",
+      "alt": "看日曆的祭司",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-maya/6.webp",
+      "alt": "打包可可豆的商人",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-maya/7.webp",
+      "alt": "刻最後一塊碑的人",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "/shop/packs/history-maya/9.webp",
+      "alt": "空掉的金字塔",
+      "w": 720,
+      "h": 405
+    }
+  ],
+  "pictures": 8,
+  "seconds": 64,
+  "order": [
+    "求雨的祭司",
+    "刻石碑的工匠",
+    "砍樹燒石灰的女人",
+    "看日曆的祭司",
+    "打包可可豆的商人",
+    "刻最後一塊碑的人",
+    "留下來的國王",
+    "空掉的金字塔"
+  ],
+  "steps": [
+    "選題目、查清楚",
+    "寫 8 個人的台詞",
+    "設計人物和場景",
+    "幫每個人配聲音",
+    "讓人物開口",
+    "請 Claude 挑錯",
+    "上字幕、剪起來"
+  ],
+  "fixes": 12
+}

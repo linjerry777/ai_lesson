@@ -1,0 +1,48 @@
+{
+  "slug": "cat-22",
+  "approved": true,
+  "category": "cat",
+  "name": "半夜偷喝牛奶",
+  "publishedAt": "2026-12-11",
+  "youtube": "L9qsGKdpW5c",
+  "instagram": "https://www.instagram.com/reel/Dgy7LL8OaKy/",
+  "origin": "remake",
+  "images": [
+    {
+      "src": "/shop/packs/cat-22/k1.webp",
+      "alt": "倒掛著喝",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-22/k2.webp",
+      "alt": "抱著碗喝",
+      "w": 540,
+      "h": 959
+    },
+    {
+      "src": "/shop/packs/cat-22/kc.webp",
+      "alt": "打翻牛奶的貓",
+      "w": 540,
+      "h": 959
+    }
+  ],
+  "pictures": 0,
+  "seconds": 11,
+  "order": [
+    "倒掛著喝",
+    "抱著碗喝",
+    "打翻牛奶的貓"
+  ],
+  "steps": [
+    "先讓 Claude 當導演",
+    "排好每一秒",
+    "先決定貓長怎樣",
+    "畫出每個畫面",
+    "讓貓動起來",
+    "請 Claude 挑錯",
+    "配聲音、剪起來",
+    "下一支：拆你喜歡的片"
+  ],
+  "fixes": 15
+}

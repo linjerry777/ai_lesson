@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight, Check } from 'lucide-react'
+import { getDrops } from '@/lib/drops'
 import { PRODUCTS, canBuy, compareLabel, priceLabel, type Product } from '@/lib/products'
 
 export function productType(product: Product) {
@@ -11,7 +12,8 @@ export function productType(product: Product) {
 
 /** Buyable products as cards (bundle highlighted), plus a line for the ones still in production. */
 export default function ProductGrid() {
-  const live = PRODUCTS.filter(product => product.status !== 'soon')
+  const drops = new Set(getDrops().map(drop => drop.slug))
+  const live = PRODUCTS.filter(product => product.status !== 'soon' && !drops.has(product.slug))
   const soon = PRODUCTS.filter(product => product.status === 'soon')
   return (
     <>
@@ -21,10 +23,10 @@ export default function ProductGrid() {
           const best = Boolean(product.bundle)
           return (
             <li key={product.slug} className="relative">
-              {best && <span className="absolute -top-3 right-4 z-10 rotate-2 bg-[var(--red)] px-2.5 py-1 text-xs font-black text-white shadow-[2px_2px_0_var(--ink)]">最划算</span>}
+              {best && <span className="absolute -top-3 right-4 z-10 rotate-2 bg-[var(--red)] px-2.5 py-1 text-xs font-black text-white">最划算</span>}
               <Link
                 href={`/shop/${product.slug}`}
-                className={`group flex h-full flex-col border-2 border-[var(--ink)] p-5 transition hover:-translate-y-1 ${best ? 'bg-[var(--ink)] text-[#fafaf8] shadow-[6px_6px_0_var(--red)]' : 'bg-white shadow-[6px_6px_0_var(--ink)]'}`}
+                className={`group flex h-full flex-col rounded-2xl border border-[var(--rule)] p-5 transition hover:-translate-y-1 ${best ? 'bg-[var(--ink)] text-[#fafaf8]' : 'bg-white'}`}
               >
                 <span className="self-start px-2 py-0.5 text-[12px] font-black" style={best ? { background: '#fafaf8', color: '#121212' } : { background: type.color, color: type.ink }}>{type.label}</span>
                 <span className="mt-3 text-[20px] font-black leading-snug">{product.name}</span>
@@ -39,7 +41,7 @@ export default function ProductGrid() {
                     {compareLabel(product) && <s className={`block text-sm ${best ? 'text-[#8d887c]' : 'text-[var(--ink-2)]'}`}>{compareLabel(product)}</s>}
                     <span className="font-display text-[40px] leading-none">{priceLabel(product)}</span>
                   </span>
-                  <span className={`inline-flex min-h-11 items-center gap-1.5 px-3 text-sm font-black ${best ? 'bg-[#fafaf8] text-[#121212]' : 'bg-[var(--ink)] text-white'}`}>
+                  <span className={`inline-flex min-h-11 rounded-full items-center gap-1.5 px-3 text-sm font-black ${best ? 'bg-white text-[#121212]' : 'bg-[var(--ink)] text-white'}`}>
                     {canBuy(product) ? '看內容・購買' : '看內容'} <ArrowRight size={15} className="transition group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
                 </span>
@@ -55,7 +57,7 @@ export default function ProductGrid() {
           ))}
         </p>
       )}
-      <p className="mt-3 font-mono text-[11px] leading-6 tracking-[.04em] text-[var(--ink-2)]">Stripe 安全付款 · 付款完成立刻拿到 · 7 天內不滿意可退費</p>
+      <p className="mt-3 text-[14px] font-bold leading-6 tracking-[.04em] text-[var(--ink-2)]">Stripe 安全付款 · 付款完成立刻拿到</p>
     </>
   )
 }

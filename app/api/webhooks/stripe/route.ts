@@ -4,6 +4,7 @@ import { createServiceClient } from '@/lib/supabase/server'
 import { resolveStripePriceId } from '@/lib/courses'
 import { InvalidCheckoutError, RevokedCheckoutError, validatePaidCheckout } from '@/lib/stripe-fulfillment'
 import { PLATFORM_APP_ID } from '@/lib/platform'
+import { isCartSession } from '@/lib/cart-orders'
 
 export const runtime = 'nodejs'
 
@@ -48,6 +49,8 @@ export async function POST(request: NextRequest) {
   if (event.type !== 'checkout.session.completed' && event.type !== 'checkout.session.async_payment_succeeded') {
     return NextResponse.json({ received: true })
   }
+  // Cart orders are read back from Stripe on /thanks and /orders; nothing to store here.
+  if (isCartSession(event.data.object.metadata)) return NextResponse.json({ received: true })
   if (event.data.object.payment_status !== 'paid') return NextResponse.json({ received: true, fulfilled: false })
 
   try {
