@@ -33,7 +33,7 @@ const Lines = ({ items }: { items: string[] }) => <ul className="space-y-1">{ite
 const FACTS: Record<PackCategory, { sound: string; level: string; need: string; learn: string }> = {
   cat: { sound: '教你配音效', level: '最簡單', learn: '想點子、做貓、讓牠動、挑錯、剪接', need: '你要有 Claude，和一個「圖片變影片」的工具。做出來是你自己的貓。' },
   history: { sound: '教你配音', level: '中等', learn: '查資料、寫台詞、做人物、配音、上字幕', need: '你要有 Claude、「圖片變影片」的工具，和錄音或配音工具。' },
-  anime: { sound: '教你配樂', level: '最難', learn: '做角色、排打鬥、選鏡位、找音樂、踩點', need: '你要有 Claude，和一個「圖片變影片」的工具。角色是你自己做的，建議先做 15 秒。' },
+  anime: { sound: '教你配樂', level: '最難', learn: '派子代理研究、設計角色、導演挑錯、讓 Claude 剪', need: '你要有付費版 Claude（用電腦版）、能畫圖的 AI，和做影片的 Higgsfield（可能要買點數）。角色是你自己的，建議先做 15 秒。' },
   avatar: { sound: '教你配音', level: '中等', learn: '做臉、寫稿、配音、對嘴、剪接', need: '你要有 Claude、能畫圖的 AI，和「用聲音對嘴」的影片工具。' },
 }
 
@@ -44,7 +44,7 @@ function packView(pack: Pack): ProductView {
     slug: pack.slug, name: pack.name, priceLabel: `NT$${packPrice(pack)}`, need,
     facts: [{ label: '成片', value: pack.category === 'avatar' ? '約 30 秒' : `${pack.seconds} 秒` }, { label: '聲音', value: sound }, { label: '難度', value: level }],
     inside: [`${pack.steps.length} 段對話，照順序貼給 Claude`, learn, `${pack.fixes} 句「卡住了」救援`, example],
-    watch: [{ ...youtubeLink(pack.youtube), ...(pack.category === 'avatar' && { label: 'YouTube 示範' }) }, ...(pack.instagram ? [{ href: pack.instagram, label: pack.category === 'avatar' ? 'IG 示範' : 'IG 原片' }] : [])],
+    watch: [...(pack.category === 'anime' ? [{ href: '/free/tools', label: '要裝什麼（免費教學）' }] : []), { ...youtubeLink(pack.youtube), ...(pack.category === 'avatar' && { label: 'YouTube 示範' }) }, ...(pack.instagram ? [{ href: pack.instagram, label: pack.category === 'avatar' ? 'IG 示範' : 'IG 原片' }] : [])],
     details: [],
   }
 }

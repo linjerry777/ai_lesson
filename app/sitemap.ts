@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
   return [
     { url: `${SITE_URL}/free`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/free/tools`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE_URL}/shop`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     ...getPacks().map(product => ({ url: `${SITE_URL}/shop/${product.slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...resources,
