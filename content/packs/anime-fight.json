@@ -1,6 +1,6 @@
 {
   "slug": "anime-fight",
-  "approved": false,
+  "approved": true,
   "category": "anime",
   "name": "動漫打戲：7 種畫風",
   "publishedAt": "2026-12-24",
@@ -74,5 +74,5 @@
     "找歌，把拳頭對到鼓點",
     "放大、最後檢查"
   ],
-  "fixes": 26
+  "fixes": 27
 }
